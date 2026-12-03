@@ -1,0 +1,25 @@
+# 🎙️ Passe e Volte
+
+App Android que controla vídeos e músicas por voz, sem usar as mãos.
+
+Abra o Instagram, o YouTube ou o YouTube Music e o app fica ouvindo:
+
+- Diga **"passe"** para ir ao próximo vídeo ou música.
+- Diga **"volte"** para voltar ao anterior.
+
+## Como funciona
+
+- Instagram (Reels) e YouTube (Shorts): o app desliza a tela para cima ou para baixo.
+- YouTube Music: o app usa os botões de mídia do sistema.
+- Quando você sai desses apps, o app para de ouvir.
+
+## Como instalar
+
+1. Na aba **Actions**, rode o fluxo **Build APK**.
+2. Baixe o arquivo **PasseVolte-apk** e instale o `.apk` no celular.
+3. Abra o app, permita o microfone, ative o serviço em **Acessibilidade** e toque em **Ligar**.
+
+## Requisitos
+
+- Android 8.0 ou mais novo.
+- Permissões de microfone e de acessibilidade. O app não lê o conteúdo da tela.
