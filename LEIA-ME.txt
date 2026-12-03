@@ -1,25 +1,10 @@
-# 🎙️ Passe e Volte
+PASSE E VOLTE - como gerar o APK
+Opção A (GitHub, sem instalar nada): envie o conteúdo desta pasta para um repositório; a aba Actions
+roda "Build APK". Baixe o artefato PasseVolte-apk.
+Opção B: Android Studio > Build > Build APK(s).
 
-App Android que controla vídeos e músicas por voz, sem usar as mãos.
+IMPORTANTE ao atualizar: desinstale a versão antiga do celular antes de instalar a nova.
+Na primeira vez que tocar em "Ligar", o app baixa um modelo de voz de ~30 MB (precisa de internet).
+Depois disso funciona offline. Acompanhe pela notificação.
 
-Abra o Instagram, o YouTube ou o YouTube Music e o app fica ouvindo:
-
-- Diga **"passe"** para ir ao próximo vídeo ou música.
-- Diga **"volte"** para voltar ao anterior.
-
-## Como funciona
-
-- Instagram (Reels) e YouTube (Shorts): o app desliza a tela para cima ou para baixo.
-- YouTube Music: o app usa os botões de mídia do sistema.
-- Quando você sai desses apps, o app para de ouvir.
-
-## Como instalar
-
-1. Na aba **Actions**, rode o fluxo **Build APK**.
-2. Baixe o arquivo **PasseVolte-apk** e instale o `.apk` no celular.
-3. Abra o app, permita o microfone, ative o serviço em **Acessibilidade** e toque em **Ligar**.
-
-## Requisitos
-
-- Android 8.0 ou mais novo.
-- Permissões de microfone e de acessibilidade. O app não lê o conteúdo da tela.
+Apps suportados: arquivo Commands.kt (objeto Supported).

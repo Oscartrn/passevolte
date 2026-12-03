@@ -23,14 +23,13 @@ object Parser {
     private fun norm(s: String) =
         Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "")
 
-    fun parse(text: String): Cmd? {
-        val words = norm(text).split(Regex("[^a-z]+")).filter { it.isNotEmpty() }
-        for (w in words) {
-            when (w) {
-                "passe", "passa", "proximo" -> return Cmd.NEXT
-                "volte", "volta", "anterior" -> return Cmd.PREV
+    // Devolve todos os comandos encontrados, na ordem em que foram falados.
+    fun all(text: String): List<Cmd> =
+        norm(text).split(Regex("[^a-z]+")).mapNotNull {
+            when (it) {
+                "passe", "passa", "proximo" -> Cmd.NEXT
+                "volte", "volta", "anterior" -> Cmd.PREV
+                else -> null
             }
         }
-        return null
-    }
 }
