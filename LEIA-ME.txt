@@ -1,10 +1,10 @@
-PASSE E VOLTE - como gerar o APK
-Opção A (GitHub, sem instalar nada): envie o conteúdo desta pasta para um repositório; a aba Actions
-roda "Build APK". Baixe o artefato PasseVolte-apk.
-Opção B: Android Studio > Build > Build APK(s).
+PASSE E VOLTE
+Comandos: "passe" (próximo), "volte" (anterior), "parar" (pausa/continua), "som" (ativa o som no Instagram/YouTube).
 
-IMPORTANTE ao atualizar: desinstale a versão antiga do celular antes de instalar a nova.
-Na primeira vez que tocar em "Ligar", o app baixa um modelo de voz de ~30 MB (precisa de internet).
-Depois disso funciona offline. Acompanhe pela notificação.
+Gerar o APK: envie o conteúdo desta pasta ao GitHub (aba Actions > Build APK) ou use o Android Studio.
 
-Apps suportados: arquivo Commands.kt (objeto Supported).
+Primeira instalação: desinstale qualquer versão antiga antes (a chave de assinatura mudou).
+Daqui para frente, novas versões instalam por cima, sem refazer permissões.
+
+Uso: abra o app. Ele liga e fecha sozinho. Abra o Instagram/YouTube e fale.
+Para desligar: botão "Desligar" na notificação. Após reiniciar o celular, abra o app uma vez.

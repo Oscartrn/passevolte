@@ -1,3 +1,3 @@
 <resources>
-    <string name="acc_desc">Detecta quando o Instagram, o YouTube ou o YouTube Music estão abertos e faz o gesto de deslizar a tela ou os botões de mídia quando você diz "passe" ou "volte". Não lê o conteúdo da tela.</string>
+    <string name="acc_desc">Detecta qual app está aberto (Instagram, YouTube ou YouTube Music) e executa seus comandos de voz: deslizar a tela, tocar para pausar, usar os botões de mídia e procurar o botão de som. Não grava nem envia o conteúdo da tela.</string>
 </resources>

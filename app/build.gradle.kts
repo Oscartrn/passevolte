@@ -14,6 +14,17 @@ android {
         versionCode = 1
         versionName = "1.0"
     }
+    signingConfigs {
+        // Chave fixa: assim cada nova versão instala por cima da anterior,
+        // sem perder permissões nem a ativação da acessibilidade.
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+            storeType = "pkcs12"
+        }
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

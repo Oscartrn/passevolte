@@ -3,9 +3,11 @@ package com.example.passevolte
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.app.PendingIntent
 import android.app.Service
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.graphics.drawable.Icon
 import android.os.Build
 import android.os.Handler
 import android.os.IBinder
@@ -30,7 +32,7 @@ class ListenService : Service() {
     companion object {
         private const val MODEL_NAME = "vosk-model-small-pt-0.3"
         private const val MODEL_URL = "https://alphacephei.com/vosk/models/$MODEL_NAME.zip"
-        private const val GRAMMAR = "[\"passe\", \"volte\", \"[unk]\"]"
+        private const val GRAMMAR = "[\"passe\", \"volte\", \"parar\", \"som\", \"[unk]\"]"
         private const val WAITING = "Aguardando você abrir Instagram ou YouTube"
     }
 
@@ -71,13 +73,29 @@ class ListenService : Service() {
         super.onDestroy()
     }
 
-    private fun buildNotif(text: String): Notification =
-        Notification.Builder(this, "voz")
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (intent?.action == "STOP") stopSelf()
+        return START_NOT_STICKY
+    }
+
+    private fun buildNotif(text: String): Notification {
+        val stop = PendingIntent.getService(
+            this, 0,
+            Intent(this, ListenService::class.java).setAction("STOP"),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
+        val action = Notification.Action.Builder(
+            Icon.createWithResource(this, android.R.drawable.ic_menu_close_clear_cancel),
+            "Desligar", stop
+        ).build()
+        return Notification.Builder(this, "voz")
             .setContentTitle("Passe e Volte")
             .setContentText(text)
             .setSmallIcon(android.R.drawable.ic_btn_speak_now)
             .setOngoing(true)
+            .addAction(action)
             .build()
+    }
 
     private fun setNotif(text: String) {
         val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
@@ -184,7 +202,10 @@ class ListenService : Service() {
             if (now - lastAction > 600) {
                 lastAction = now
                 val c = cmds.last()
-                handler.post { ControlService.instance?.perform(c) }
+                handler.post {
+                    val result = ControlService.instance?.perform(c) ?: "acessibilidade desligada"
+                    setNotif("Ouvi \"${Parser.label(c)}\" → $result")
+                }
             }
         }
         if (final) fired = 0

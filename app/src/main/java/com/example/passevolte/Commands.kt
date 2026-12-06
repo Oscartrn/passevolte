@@ -2,15 +2,16 @@ package com.example.passevolte
 
 import java.text.Normalizer
 
-enum class Mode { SWIPE, MEDIA_KEYS }
-enum class Cmd { NEXT, PREV }
+// FEED = Instagram e YouTube (rolagem vertical). MUSIC = YouTube Music (botões de mídia).
+enum class Mode { FEED, MUSIC }
+enum class Cmd { NEXT, PREV, TOGGLE, SOUND }
 
 object Supported {
     // Para adicionar outro app, inclua o nome do pacote aqui.
     val apps = mapOf(
-        "com.instagram.android" to Mode.SWIPE,                 // Reels
-        "com.google.android.youtube" to Mode.SWIPE,            // Shorts
-        "com.google.android.apps.youtube.music" to Mode.MEDIA_KEYS
+        "com.instagram.android" to Mode.FEED,
+        "com.google.android.youtube" to Mode.FEED,
+        "com.google.android.apps.youtube.music" to Mode.MUSIC
     )
 }
 
@@ -29,7 +30,16 @@ object Parser {
             when (it) {
                 "passe", "passa", "proximo" -> Cmd.NEXT
                 "volte", "volta", "anterior" -> Cmd.PREV
+                "parar", "pare", "pausar", "continuar" -> Cmd.TOGGLE
+                "som", "audio" -> Cmd.SOUND
                 else -> null
             }
         }
+
+    fun label(c: Cmd) = when (c) {
+        Cmd.NEXT -> "passe"
+        Cmd.PREV -> "volte"
+        Cmd.TOGGLE -> "parar"
+        Cmd.SOUND -> "som"
+    }
 }
